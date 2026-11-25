@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Confira os produtos do seu carrinho.">
+    <title>Carrinho | AdriExpress</title>
+    <link rel="stylesheet" href="../CSS/base.css">
+    <link rel="stylesheet" href="../CSS/loja.css">
+</head>
+<body>
+    <header class="cabecalho">
+        <div class="cabecalho-principal">
+            <a class="marca" href="index.html" aria-label="AdriExpress - início">
+                <span>Adri</span>Express
+            </a>
+
+            <input class="menu" type="checkbox" id="menu">
+            <label class="menu-icone" for="menu" aria-label="Abrir ou fechar menu de navegação">
+                <span></span>
+                <span></span>
+                <span></span>
+            </label>
+
+            <nav class="navegacao" aria-label="Navegação principal">
+                <a href="index.html">Início</a>
+                <a href="loja.html">Produtos</a>
+                <a href="Contato.html">Contato</a>
+                <a href="cadastro.html">Cadastro</a>
+                <a href="login.html">Entrar</a>
+                <a href="perfil.html">Perfil</a>
+                <a href="relatorios.html">Administração</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="pagina">
+        <section class="carrinho cartao" id="carrinho" aria-labelledby="titulo-carrinho">
+            <div class="cabecalho-carrinho">
+                <h1 id="titulo-carrinho">Carrinho</h1>
+                <a class="botao botao-secundario" href="loja.html">Continuar comprando</a>
+            </div>
+            <p id="carrinho-mensagem" class="mensagem-formulario" role="status" aria-live="polite"></p>
+            <p id="carrinho-vazio">Seu carrinho está vazio.</p>
+            <ul id="itens-carrinho" class="itens-carrinho" aria-label="Itens do carrinho"></ul>
+
+            <div class="resumo-carrinho">
+                <p>Subtotal <strong id="subtotal-carrinho">R$ 0,00</strong></p>
+                <p>Desconto <strong id="desconto-carrinho">R$ 0,00</strong></p>
+                <p>Frete <strong id="frete-carrinho">Informe o CEP</strong></p>
+                <p class="total-carrinho">Total <strong id="total-carrinho">R$ 0,00</strong></p>
+            </div>
+
+            <div class="opcoes-carrinho">
+                <form id="form-cupom" class="formulario-carrinho">
+                    <label for="codigo-cupom">Cupom de desconto</label>
+                    <div class="campo-com-botao">
+                        <input id="codigo-cupom" name="cupom" type="text" autocomplete="off">
+                        <button class="botao" type="submit">Aplicar</button>
+                    </div>
+                    <p id="cupom-mensagem" role="status" aria-live="polite"></p>
+                    <button id="remover-cupom" class="link-botao" type="button" hidden>Remover cupom</button>
+                </form>
+
+                <form id="form-cep" class="formulario-carrinho">
+                    <label for="cep-entrega">CEP para calcular o frete</label>
+                    <div class="campo-com-botao">
+                        <input id="cep-entrega" name="cep" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="00000-000">
+                        <button class="botao" type="submit">Calcular</button>
+                    </div>
+                    <p id="cep-mensagem" role="status" aria-live="polite"></p>
+                    <small>CEP: 00–19 R$ 15,90 · 20–39 R$ 24,90 · demais R$ 34,90. Grátis acima de R$ 400.</small>
+                </form>
+            </div>
+
+            <details class="lista-cupons">
+                <summary>Cupons disponíveis</summary>
+                <ul></ul>
+            </details>
+        </section>
+    </main>
+
+    <footer class="rodape">
+        <a class="marca marca-rodape" href="index.html">
+            <span>Adri</span>Express
+        </a>
+        <p>Uma boa descoberta para cada dia.</p>
+        <small>© 2026 AdriExpress. Projeto acadêmico.</small>
+    </footer>
+    <script type="module" src="../Scripts/app.js"></script>
+</body>
+</html>
