@@ -21,10 +21,13 @@ import {
     normalizeEmail,
     passwordStrength
 } from "./utils.js";
+import { getCart, mergeVisitorCart } from "./cart.js";
+import { setupCart } from "./cart-ui.js";
 
 const SESSION_PROTECTED_PAGES = new Set(["perfil.html", "relatorios.html"]);
 let activeSession = null;
 let handledExpiration = false;
+let refreshCart = () => {};
 
 function showNotice(message, type = "info") {
     let region = document.querySelector("#aviso-global");
@@ -254,6 +257,9 @@ function setupLoginForm() {
                 return;
             }
 
+            if (result.session.perfil === "cliente") {
+                mergeVisitorCart(result.session.userId);
+            }
             window.location.href = safeReturnTarget(result.session.perfil);
         } catch (error) {
             reportOperationError(error, feedback);
@@ -395,6 +401,21 @@ function updateNavigation(session) {
     if (!navigation) return;
 
     navigation.querySelectorAll(".auth-gerado").forEach((item) => item.remove());
+    let linksGroup = navigation.querySelector(".navegacao-links");
+    let accountGroup = navigation.querySelector(".navegacao-conta");
+
+    if (!linksGroup || !accountGroup) {
+        linksGroup = document.createElement("div");
+        linksGroup.className = "navegacao-links";
+        accountGroup = document.createElement("div");
+        accountGroup.className = "navegacao-conta";
+
+        Array.from(navigation.children)
+            .filter((child) => child.matches("a"))
+            .forEach((link) => linksGroup.append(link));
+        navigation.append(linksGroup, accountGroup);
+    }
+
     navigation.querySelectorAll("a").forEach((link) => {
         const file = link.getAttribute("href")?.split(/[?#]/)[0];
         if (["login.html", "cadastro.html", "perfil.html", "relatorios.html"].includes(file)) {
@@ -402,22 +423,33 @@ function updateNavigation(session) {
         }
     });
 
+    const cartLink = document.createElement("a");
+    const cartCount = document.createElement("span");
+    const cart = getCart(session?.perfil === "cliente" ? session.userId : null);
+    const itemCount = cart.items.reduce((sum, item) => sum + item.quantity, 0);
+    cartLink.href = "carrinho.html";
+    cartLink.className = "auth-gerado link-carrinho";
+    if (window.location.pathname.endsWith("/carrinho.html")) {
+        cartLink.setAttribute("aria-current", "page");
+    }
+    cartLink.setAttribute("aria-label", `Carrinho, ${itemCount} ${itemCount === 1 ? "item" : "itens"}`);
+    cartLink.append(document.createTextNode("Carrinho "));
+    cartCount.className = "contador-carrinho";
+    cartCount.textContent = String(itemCount);
+    cartLink.append(cartCount);
+    linksGroup.append(cartLink);
+
     const customer = getSessionCustomer(session);
     const addLink = (label, href, className = "") => {
         const link = document.createElement("a");
         link.textContent = label;
         link.href = href;
         link.className = `auth-gerado ${className}`.trim();
-        if (href === "perfil.html" && window.location.pathname.endsWith("/perfil.html")) {
-            link.setAttribute("aria-current", "page");
-        } else if (href === "cadastro.html" && window.location.pathname.endsWith("/cadastro.html")) {
-            link.setAttribute("aria-current", "page");
-        } else if (href === "login.html" && window.location.pathname.endsWith("/login.html")) {
-            link.setAttribute("aria-current", "page");
-        } else if (href === "relatorios.html" && window.location.pathname.endsWith("/relatorios.html")) {
+        const currentPage = window.location.pathname.split("/").pop();
+        if (href === currentPage) {
             link.setAttribute("aria-current", "page");
         }
-        navigation.append(link);
+        accountGroup.append(link);
     };
 
     if (!session || !customer) {
@@ -425,11 +457,6 @@ function updateNavigation(session) {
         addLink("Cadastrar", "cadastro.html");
         return;
     }
-
-    const greeting = document.createElement("span");
-    greeting.className = "saudacao-menu auth-gerado";
-    greeting.textContent = `Olá, ${customer.nome}`;
-    navigation.append(greeting);
 
     if (session.perfil === "cliente") {
         addLink("Meu perfil", "perfil.html");
@@ -450,7 +477,7 @@ function updateNavigation(session) {
             reportOperationError(error);
         }
     });
-    navigation.append(logoutButton);
+    accountGroup.append(logoutButton);
 }
 
 function requestedPage() {
@@ -496,6 +523,7 @@ function setupSessionManagement() {
             const state = getSessionState();
             if (state.expired) {
                 handleSessionState(state);
+                refreshCart();
                 enforcePageAccess(null, true);
                 return;
             }
@@ -514,7 +542,9 @@ function setupSessionManagement() {
 
     window.setInterval(() => {
         try {
-            handleSessionState(getSessionState());
+            const state = getSessionState();
+            handleSessionState(state);
+            if (state.expired) refreshCart();
             enforcePageAccess(activeSession);
         } catch (error) {
             reportOperationError(error);
@@ -526,6 +556,7 @@ function setupSessionManagement() {
             try {
                 const state = getSessionState();
                 handleSessionState(state);
+                refreshCart();
                 enforcePageAccess(state.session);
             } catch (error) {
                 reportOperationError(error);
@@ -550,6 +581,11 @@ async function startApplication() {
         setupRegistrationForm();
         setupLoginForm();
         setupProfileForm(state.session);
+        refreshCart = setupCart(
+            () => activeSession?.perfil === "cliente" ? activeSession.userId : null,
+            reportOperationError,
+            showNotice
+        );
         setupSessionManagement();
     } catch (error) {
         reportOperationError(error);
