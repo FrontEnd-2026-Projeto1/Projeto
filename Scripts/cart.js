@@ -133,9 +133,12 @@ export function addProductToCart(product, userId, quantity = 1) {
     return { added: true, cart };
 }
 
-export function changeCartQuantity(productId, quantity, userId) {
+export function changeCartQuantity(productId, quantity, userId, stock = null) {
     const cart = getCart(userId);
     const item = cart.items.find((entry) => entry.id === productId);
+    if (item && Number.isSafeInteger(stock) && stock >= 0) {
+        item.stock = stock;
+    }
 
     if (!item || !Number.isSafeInteger(quantity) || quantity < 1 || quantity > item.stock) {
         return { changed: false, cart };
@@ -149,6 +152,15 @@ export function changeCartQuantity(productId, quantity, userId) {
 export function removeCartItem(productId, userId) {
     const cart = getCart(userId);
     cart.items = cart.items.filter((item) => item.id !== productId);
+    saveCart(cart, userId);
+    return cart;
+}
+
+export function clearCart(userId) {
+    const cart = getCart(userId);
+    cart.items = [];
+    cart.coupon = "";
+    cart.postalCode = "";
     saveCart(cart, userId);
     return cart;
 }

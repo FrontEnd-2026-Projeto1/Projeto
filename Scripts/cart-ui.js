@@ -11,6 +11,8 @@ import {
     removeCartItem,
     savePostalCode
 } from "./cart.js";
+import { getProduct } from "../data/produtos.js";
+import { getAvailableStock } from "./purchases.js";
 
 function showCartMessage(message, type, onNotice) {
     const output = document.querySelector("#carrinho-mensagem");
@@ -51,6 +53,12 @@ function renderCart(getOwner) {
         shortcut.setAttribute("aria-label", `Ir para o carrinho, ${quantity} ${quantity === 1 ? "item" : "itens"}`);
         shortcut.querySelector(".atalho-carrinho-contador").textContent = String(quantity);
     }
+    const checkoutLink = document.querySelector("#finalizar-compra");
+    if (checkoutLink) {
+        checkoutLink.setAttribute("aria-disabled", String(quantity === 0));
+        checkoutLink.tabIndex = quantity === 0 ? -1 : 0;
+        checkoutLink.classList.toggle("botao-desabilitado", quantity === 0);
+    }
     if (!list) return;
 
     const summary = getCartSummary(cart);
@@ -61,6 +69,7 @@ function renderCart(getOwner) {
     list.replaceChildren();
     document.querySelector("#carrinho-vazio").hidden = cart.items.length > 0;
     cart.items.forEach((item) => {
+        const stock = getAvailableStock(item.id);
         const row = document.createElement("li");
         row.className = "item-carrinho";
 
@@ -89,7 +98,7 @@ function renderCart(getOwner) {
         itemQuantity.setAttribute("aria-live", "polite");
         controls.append(
             itemQuantity,
-            createQuantityButton("+", "aumentar", item.id, item.quantity >= item.stock),
+            createQuantityButton("+", "aumentar", item.id, item.quantity >= stock),
             createQuantityButton("Remover", "remover", item.id)
         );
 
@@ -307,28 +316,31 @@ export function setupCart(getOwner, onError, onNotice) {
     });
 
     document.addEventListener("click", (event) => {
+        const checkoutLink = event.target.closest("#finalizar-compra[aria-disabled='true']");
+        if (checkoutLink) {
+            event.preventDefault();
+            return;
+        }
+
         const addButton = event.target.closest(".adicionar-carrinho");
         if (addButton) {
-            const card = addButton.closest(".cartao-produto");
-            const price = card?.querySelector("[data-preco-centavos]");
-            const image = card?.querySelector("img");
-            const name = card?.querySelector("h2, h3");
-            const product = {
-                id: addButton.dataset.produtoId,
-                name: name?.textContent.trim(),
-                price: Number(price?.dataset.precoCentavos),
-                stock: Number(addButton.dataset.estoque),
-                image: image?.getAttribute("src")
-            };
-
-            if (!product.id || !product.name || !product.image
-                || !Number.isSafeInteger(product.price)
-                || !Number.isSafeInteger(product.stock)) {
-                showCartMessage("Não foi possível adicionar este produto.", "erro", onNotice);
-                return;
-            }
-
             try {
+                const productInfo = getProduct(addButton.dataset.produtoId);
+                const stock = productInfo ? getAvailableStock(productInfo.id) : 0;
+                const product = {
+                    id: productInfo?.id,
+                    name: productInfo?.name,
+                    price: productInfo?.price,
+                    stock,
+                    image: productInfo?.image
+                };
+                if (!product.id || !product.name || !product.image
+                    || !Number.isSafeInteger(product.price)
+                    || !Number.isSafeInteger(product.stock)) {
+                    showCartMessage("Não foi possível adicionar este produto.", "erro", onNotice);
+                    return;
+                }
+
                 const cart = getCart(getOwner());
                 const existing = cart.items.find((item) => item.id === product.id);
                 const available = product.stock - (existing?.quantity ?? 0);
@@ -342,7 +354,10 @@ export function setupCart(getOwner, onError, onNotice) {
                 confirmation.productImage.alt = product.name;
                 confirmation.productName.textContent = product.name;
                 confirmation.productPrice.textContent = formatMoney(product.price);
-                updateConfirmationQuantity(1);
+                updateConfirmationQuantity(Math.min(
+                    Number(addButton.dataset.quantidade) || 1,
+                    available
+                ));
                 confirmation.dialog.showModal();
             } catch (error) {
                 onError(error, document.querySelector("#carrinho-mensagem"));
@@ -361,7 +376,12 @@ export function setupCart(getOwner, onError, onNotice) {
             } else {
                 const item = getCart(getOwner()).items.find((entry) => entry.id === productId);
                 const nextQuantity = item.quantity + (action === "aumentar" ? 1 : -1);
-                const result = changeCartQuantity(productId, nextQuantity, getOwner());
+                const result = changeCartQuantity(
+                    productId,
+                    nextQuantity,
+                    getOwner(),
+                    getAvailableStock(productId)
+                );
                 showCartMessage(
                     result.changed ? "Quantidade atualizada." : "A quantidade não pode ser alterada.",
                     result.changed ? "info" : "erro",

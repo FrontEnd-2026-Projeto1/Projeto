@@ -50,148 +50,35 @@
             <label for="categoria-produto">
                 Categoria
                 <select id="categoria-produto" name="categoria">
-                    <option>Todas as categorias</option>
-                    <option>Acessórios</option>
-                    <option>Tecnologia</option>
-                    <option>Calçados</option>
-                    <option>Casa e bem-estar</option>
+                    <option value="">Todas as categorias</option>
                 </select>
             </label>
 
             <label for="preco-produto">
                 Faixa de preço
                 <select id="preco-produto" name="preco">
-                    <option>Todos os preços</option>
-                    <option>Até R$ 50</option>
-                    <option>R$ 50 a R$ 150</option>
-                    <option>Acima de R$ 150</option>
+                    <option value="">Todos os preços</option>
+                    <option value="ate-50">Até R$ 50</option>
+                    <option value="50-150">R$ 50 a R$ 150</option>
+                    <option value="acima-150">Acima de R$ 150</option>
                 </select>
             </label>
 
             <label for="ordem-produto">
                 Ordenar por
                 <select id="ordem-produto" name="ordem">
-                    <option>Mais relevantes</option>
-                    <option>Menor preço</option>
-                    <option>Maior preço</option>
-                    <option>Nome</option>
+                    <option value="relevantes">Mais relevantes</option>
+                    <option value="menor-preco">Menor preço</option>
+                    <option value="maior-preco">Maior preço</option>
+                    <option value="nome">Nome</option>
                 </select>
             </label>
 
-            <button class="botao botao-secundario" type="button">Filtrar</button>
+            <button class="botao botao-secundario" type="reset">Limpar filtros</button>
         </form>
 
-        <section class="grade-produtos" aria-label="Catálogo de produtos">
-            <article class="cartao-produto">
-                <img src="../Imgs/relogio-mini.avif" alt="Relógio minimalista">
-                <div class="produto-corpo">
-                    <span class="categoria-tag">Acessórios</span>
-                    <h2>Relógio Minimalista</h2>
-                    <p>Relógio elegante com pulseira em couro sintético.</p>
-                    <strong data-preco-centavos="14990">R$ 149,90</strong>
-                    <button class="botao botao-secundario adicionar-carrinho" data-produto-id="relogio-minimalista" data-estoque="10" type="button">Adicionar ao carrinho</button>
-                </div>
-            </article>
-
-            <article class="cartao-produto">
-                <img src="../Imgs/headset.avif" alt="Fone de ouvido ">
-                <div class="produto-corpo">
-                    <span class="categoria-tag">Tecnologia</span>
-                    <h2>Fone Bluetooth Pro</h2>
-                    <p>Som estéreo de alta fidelidade com conexão sem fio.</p>
-                    <strong data-preco-centavos="22990">R$ 229,90</strong>
-                    <button class="botao botao-secundario adicionar-carrinho" data-produto-id="fone-bluetooth-pro" data-estoque="10" type="button">Adicionar ao carrinho</button>
-                </div>
-            </article>
-
-            <article class="cartao-produto">
-                <img src="../Imgs/tenis-vermelho.avif" alt="Tênis esportivo vermelho">
-                <div class="produto-corpo">
-                    <span class="categoria-tag">Calçados</span>
-                    <h2>Tênis Esportivo Runner</h2>
-                    <p>Para corridas leves, caminhadas e uso diário.</p>
-                    <strong data-preco-centavos="9990">R$ 99,90</strong>
-                    <button class="botao botao-secundario adicionar-carrinho" data-produto-id="tenis-runner" data-estoque="10" type="button">Adicionar ao carrinho</button>
-                </div>
-            </article>
-
-            <article class="cartao-produto">
-                <img src="../Imgs/oculos-escuros.avif" alt="Óculos de sol">
-                <div class="produto-corpo">
-                    <span class="categoria-tag">Acessórios</span>
-                    <h2>Óculos de Sol Classic</h2>
-                    <p>Proteção UV400 em uma armação resistente.</p>
-                    <strong data-preco-centavos="9990">R$ 99,90</strong>
-                    <button class="botao botao-secundario adicionar-carrinho" data-produto-id="oculos-classic" data-estoque="10" type="button">Adicionar ao carrinho</button>
-                </div>
-            </article>
-
-            <article class="cartao-produto">
-                <img src="../Imgs/tenis-preto.avif" alt="Tênis preto">
-                <div class="produto-corpo">
-                    <span class="categoria-tag">Calçados</span>
-                    <h2>Tênis Impermeável</h2>
-                    <p>Design moderno e conforto para qualquer clima.</p>
-                    <strong data-preco-centavos="19990">R$ 199,90</strong>
-                    <button class="botao botao-secundario adicionar-carrinho" data-produto-id="tenis-impermeavel" data-estoque="10" type="button">Adicionar ao carrinho</button>
-                </div>
-            </article>
-
-            <article class="cartao-produto">
-                <img src="../Imgs/camera.avif" alt="Câmera">
-                <div class="produto-corpo">
-                    <span class="categoria-tag">Tecnologia</span>
-                    <h2>Câmera Instantânea</h2>
-                    <p>Capture e imprima fotos para guardar momentos.</p>
-                    <strong data-preco-centavos="39900">R$ 399,00</strong>
-                    <button class="botao botao-secundario adicionar-carrinho" data-produto-id="camera-instantanea" data-estoque="10" type="button">Adicionar ao carrinho</button>
-                </div>
-            </article>
-
-            <article class="cartao-produto">
-                <img src="../Imgs/perfume.avif" alt="Frasco de perfume">
-                <div class="produto-corpo">
-                    <span class="categoria-tag">Bem-estar</span>
-                    <h2>Perfume Clássico</h2>
-                    <p>Fragrância marcante para acompanhar o seu dia.</p>
-                    <strong data-preco-centavos="9990">R$ 99,90</strong>
-                    <button class="botao botao-secundario adicionar-carrinho" data-produto-id="perfume-classico" data-estoque="10" type="button">Adicionar ao carrinho</button>
-                </div>
-            </article>
-
-            <article class="cartao-produto">
-                <img src="../Imgs/headset-fio.avif" alt="Headset com fio">
-                <div class="produto-corpo">
-                    <span class="categoria-tag">Tecnologia</span>
-                    <h2>Headset com Fio</h2>
-                    <p>Áudio confortável para computador e consoles.</p>
-                    <strong data-preco-centavos="19990">R$ 199,90</strong>
-                    <button class="botao botao-secundario adicionar-carrinho" data-produto-id="headset-fio" data-estoque="10" type="button">Adicionar ao carrinho</button>
-                </div>
-            </article>
-
-            <article class="cartao-produto">
-                <img src="../Imgs/relogio-digital.avif" alt="Relógio digital">
-                <div class="produto-corpo">
-                    <span class="categoria-tag">Tecnologia</span>
-                    <h2>Smartwatch Fit</h2>
-                    <p>Acompanhe sua rotina com praticidade no pulso.</p>
-                    <strong data-preco-centavos="31990">R$ 319,90</strong>
-                    <button class="botao botao-secundario adicionar-carrinho" data-produto-id="smartwatch-fit" data-estoque="10" type="button">Adicionar ao carrinho</button>
-                </div>
-            </article>
-
-            <article class="cartao-produto">
-                <img src="../Imgs/laranja.avif" alt="Laranja">
-                <div class="produto-corpo">
-                    <span class="categoria-tag">Bem-estar</span>
-                    <h2>Laranja Fresquinha</h2>
-                    <p>Fruta tropical saborosa e rica em vitamina C.</p>
-                    <strong data-preco-centavos="990">R$ 9,90</strong>
-                    <button class="botao botao-secundario adicionar-carrinho" data-produto-id="laranja" data-estoque="10" type="button">Adicionar ao carrinho</button>
-                </div>
-            </article>
-        </section>
+        <p class="mensagem-catalogo" id="catalogo-vazio" role="status" aria-live="polite" hidden>Nenhum produto encontrado.</p>
+        <section class="grade-produtos" aria-label="Catálogo de produtos"></section>
 
     </main>
 

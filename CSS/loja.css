@@ -44,7 +44,7 @@
     padding: 14px;
 }
 
-.produto-corpo h2 {
+.produto-corpo h2, .produto-corpo h3 {
     margin: 6px 0;
     font-size: 1.05rem;
 }
@@ -61,6 +61,33 @@
 
 .produto-corpo .botao {
     width: 100%;
+}
+
+.mensagem-catalogo {
+    padding: 18px;
+    border-radius: 8px;
+    color: #193e60;
+    background: white;
+    text-align: center;
+}
+
+.mensagem-catalogo[hidden] {
+    display: none;
+}
+
+.ver-detalhes {
+    width: 100%;
+}
+
+.botao-desabilitado {
+    cursor: not-allowed;
+    opacity: .5;
+}
+
+.acoes-carrinho {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
 }
 
 .categoria-tag {
@@ -238,6 +265,11 @@
 
     .cabecalho-carrinho {
         align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .acoes-carrinho {
+        width: 100%;
         flex-direction: column;
     }
 

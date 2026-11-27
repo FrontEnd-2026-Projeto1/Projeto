@@ -300,6 +300,45 @@ button {
     backdrop-filter: blur(1px);
 }
 
+.dialogo-confirmacao.dialogo-produto {
+    width: min(100% - 32px, 520px);
+}
+
+.imagem-detalhe-produto {
+    width: 100%;
+    max-height: 260px;
+    border-radius: 12px;
+    background: var(--fundo);
+    object-fit: contain;
+}
+
+.dialogo-produto h2 {
+    margin: 4px 0 8px;
+}
+
+.categoria-detalhe-produto {
+    margin: 14px 0 0;
+}
+
+.descricao-detalhe-produto {
+    color: #555;
+}
+
+.preco-detalhe-produto {
+    display: block;
+    margin: 14px 0 8px;
+    color: var(--azul);
+    font-size: 1.25rem;
+}
+
+.estoque-detalhe-produto {
+    color: #52616e;
+}
+
+.dialogo-produto .acoes-dialogo {
+    justify-content: flex-end;
+}
+
 .formulario-confirmacao-carrinho {
     display: grid;
     gap: 16px;
