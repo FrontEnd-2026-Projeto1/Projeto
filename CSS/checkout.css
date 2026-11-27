@@ -1,0 +1,134 @@
+.pagina-checkout {
+    max-width: 760px;
+}
+
+.pagina-checkout > section > h1 {
+    margin-bottom: 20px;
+}
+
+.etapas-checkout {
+    margin: 0 0 20px;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    list-style: none;
+}
+
+.etapas-checkout li {
+    padding: 10px;
+    border-bottom: 3px solid var(--borda);
+    color: #52616e;
+    text-align: center;
+}
+
+.etapas-checkout li[aria-current="step"] {
+    border-color: var(--azul);
+    color: var(--azul);
+    font-weight: bold;
+}
+
+.etapa-checkout h2 {
+    margin-top: 0;
+}
+
+.checkout-itens {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.checkout-itens li {
+    padding: 12px 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 12px;
+    border-bottom: 1px solid var(--borda);
+}
+
+.checkout-itens li strong:first-child {
+    overflow-wrap: anywhere;
+}
+
+.acoes-checkout {
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+#form-endereco, #form-pagamento {
+    display: grid;
+    gap: 8px;
+}
+
+#form-endereco input, #form-pagamento input:not([type="radio"]) {
+    width: 100%;
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid #aaa;
+    border-radius: 8px;
+}
+
+.opcoes-pagamento, .dados-cartao {
+    margin: 0;
+    padding: 14px;
+    display: grid;
+    gap: 10px;
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+}
+
+.opcoes-pagamento label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.opcoes-pagamento input {
+    accent-color: var(--azul);
+}
+
+.dados-cartao[hidden] {
+    display: none;
+}
+
+.confirmacao-pedido {
+    text-align: center;
+}
+
+.confirmacao-pedido h1 {
+    margin-bottom: 8px;
+}
+
+.confirmacao-pedido .checkout-itens {
+    margin-top: 24px;
+    text-align: left;
+}
+
+.confirmacao-pedido .resumo-carrinho {
+    text-align: left;
+}
+
+@media (max-width: 480px) {
+    .etapas-checkout li {
+        padding: 8px 4px;
+        font-size: .9rem;
+    }
+
+    .checkout-itens li {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .checkout-itens li strong:last-child {
+        grid-column: 2;
+    }
+
+    .acoes-checkout {
+        flex-direction: column-reverse;
+    }
+
+    .acoes-checkout .botao {
+        width: 100%;
+    }
+}

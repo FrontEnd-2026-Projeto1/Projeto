@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Revise seu pedido e escolha a forma de pagamento.">
+    <title>Finalizar compra | AdriExpress</title>
+    <link rel="stylesheet" href="../CSS/base.css">
+    <link rel="stylesheet" href="../CSS/checkout.css">
+</head>
+<body>
+    <header class="cabecalho">
+        <div class="cabecalho-principal">
+            <a class="marca" href="index.html" aria-label="AdriExpress - início"><span>Adri</span>Express</a>
+            <input class="menu" type="checkbox" id="menu">
+            <label class="menu-icone" for="menu" aria-label="Abrir ou fechar menu de navegação">
+                <span></span><span></span><span></span>
+            </label>
+            <nav class="navegacao" aria-label="Navegação principal">
+                <a href="index.html">Início</a>
+                <a href="loja.html">Produtos</a>
+                <a href="Contato.html">Contato</a>
+                <a href="cadastro.html">Cadastro</a>
+                <a href="login.html">Entrar</a>
+                <a href="perfil.html">Perfil</a>
+                <a href="relatorios.html">Administração</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="pagina pagina-checkout">
+        <section id="checkout-container" aria-labelledby="titulo-checkout">
+            <p class="sobretitulo">Seu pedido</p>
+            <h1 id="titulo-checkout">Finalizar compra</h1>
+            <ol class="etapas-checkout" aria-label="Etapas da compra">
+                <li data-indicador-etapa="1" aria-current="step">Resumo</li>
+                <li data-indicador-etapa="2">Entrega</li>
+                <li data-indicador-etapa="3">Pagamento</li>
+            </ol>
+            <p id="checkout-mensagem" class="mensagem-formulario" role="status" aria-live="polite"></p>
+
+            <section class="etapa-checkout cartao" data-etapa="1" aria-labelledby="titulo-resumo-checkout">
+                <h2 id="titulo-resumo-checkout">Resumo do pedido</h2>
+                <ul id="checkout-itens" class="checkout-itens"></ul>
+                <div class="resumo-carrinho">
+                    <p>Subtotal <strong id="checkout-subtotal"></strong></p>
+                    <p>Desconto <strong id="checkout-desconto"></strong></p>
+                    <p>Frete <strong id="checkout-frete"></strong></p>
+                    <p class="total-carrinho">Total <strong id="checkout-total"></strong></p>
+                </div>
+                <div class="acoes-checkout">
+                    <a class="botao botao-secundario" href="carrinho.html">Voltar ao carrinho</a>
+                    <button class="botao" type="button" data-avancar="2">Continuar</button>
+                </div>
+            </section>
+
+            <section class="etapa-checkout cartao" data-etapa="2" aria-labelledby="titulo-entrega" hidden>
+                <h2 id="titulo-entrega">Endereço de entrega</h2>
+                <form id="form-endereco" class="formulario-padrao" novalidate>
+                    <label for="checkout-cep">CEP</label>
+                    <input id="checkout-cep" name="cep" inputmode="numeric" autocomplete="postal-code" maxlength="9" pattern="[0-9]{5}-?[0-9]{3}" placeholder="00000-000" required>
+                    <label for="checkout-rua">Rua</label>
+                    <input id="checkout-rua" name="rua" autocomplete="address-line1" required>
+                    <label for="checkout-numero">Número</label>
+                    <input id="checkout-numero" name="numero" autocomplete="off" required>
+                    <label for="checkout-complemento">Complemento</label>
+                    <input id="checkout-complemento" name="complemento" autocomplete="address-line2">
+                    <label for="checkout-bairro">Bairro</label>
+                    <input id="checkout-bairro" name="bairro" required>
+                    <label for="checkout-cidade">Cidade</label>
+                    <input id="checkout-cidade" name="cidade" autocomplete="address-level2" required>
+                    <label for="checkout-uf">UF</label>
+                    <input id="checkout-uf" name="uf" maxlength="2" pattern="[A-Za-z]{2}" autocomplete="address-level1" required>
+                    <div class="acoes-checkout">
+                        <button class="botao botao-secundario" type="button" data-voltar="1">Voltar</button>
+                        <button class="botao" type="button" data-avancar="3">Ir para pagamento</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="etapa-checkout cartao" data-etapa="3" aria-labelledby="titulo-pagamento" hidden>
+                <h2 id="titulo-pagamento">Forma de pagamento</h2>
+                <form id="form-pagamento" class="formulario-padrao" novalidate>
+                    <fieldset class="opcoes-pagamento">
+                        <legend>Escolha uma opção</legend>
+                        <label><input type="radio" name="forma" value="Pix" required> Pix</label>
+                        <label><input type="radio" name="forma" value="Cartão"> Cartão</label>
+                        <label><input type="radio" name="forma" value="Boleto"> Boleto</label>
+                    </fieldset>
+                    <fieldset id="dados-cartao" class="dados-cartao" hidden>
+                        <legend>Dados do cartão</legend>
+                        <label for="cartao-numero">Número do cartão</label>
+                        <input id="cartao-numero" name="numeroCartao" inputmode="numeric" autocomplete="cc-number" maxlength="23">
+                        <label for="cartao-validade">Validade (MM/AA)</label>
+                        <input id="cartao-validade" name="validade" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/AA" maxlength="5">
+                        <label for="cartao-cvv">CVV</label>
+                        <input id="cartao-cvv" name="cvv" inputmode="numeric" autocomplete="cc-csc" maxlength="4">
+                    </fieldset>
+                    <div class="acoes-checkout">
+                        <button class="botao botao-secundario" type="button" data-voltar="2">Voltar</button>
+                        <button class="botao" type="submit">Confirmar pedido</button>
+                    </div>
+                </form>
+            </section>
+        </section>
+
+        <section id="checkout-confirmacao" class="cartao confirmacao-pedido" aria-labelledby="titulo-confirmacao-pedido" hidden>
+            <p class="sobretitulo">Compra concluída</p>
+            <h1 id="titulo-confirmacao-pedido">Pedido confirmado</h1>
+            <p>Seu pedido é <strong id="confirmacao-id"></strong>.</p>
+            <p id="confirmacao-status"></p>
+            <ul id="confirmacao-itens" class="checkout-itens"></ul>
+            <div class="resumo-carrinho">
+                <p>Subtotal <strong id="confirmacao-subtotal"></strong></p>
+                <p>Desconto <strong id="confirmacao-desconto"></strong></p>
+                <p>Frete <strong id="confirmacao-frete"></strong></p>
+                <p class="total-carrinho">Total <strong id="confirmacao-total"></strong></p>
+            </div>
+            <a class="botao" href="perfil.html">Ver meus pedidos</a>
+        </section>
+    </main>
+
+    <footer class="rodape">
+        <a class="marca marca-rodape" href="index.html"><span>Adri</span>Express</a>
+        <p>Uma boa descoberta para cada dia.</p>
+        <small>© 2026 AdriExpress. Projeto acadêmico.</small>
+    </footer>
+    <script type="module" src="../Scripts/app.js"></script>
+</body>
+</html>

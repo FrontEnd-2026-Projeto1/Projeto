@@ -79,28 +79,10 @@
                 </div>
             </dialog>
 
-            <section class="cartao tabela-wrapper">
-                <table class="tabela-padrao">
-                    <caption>Meus pedidos</caption>
-                    <thead>
-                        <tr>
-                            <th scope="col">Pedido</th>
-                            <th scope="col">Data</th>
-                            <th scope="col">Itens</th>
-                            <th scope="col">Total</th>
-                            <th scope="col">Status</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <th scope="row"></th>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td><span class="status-pedido"></span></td>
-                        </tr>
-                    </tbody>
-                </table>
+            <section class="cartao cartao-pedidos" aria-labelledby="titulo-meus-pedidos">
+                <h2 id="titulo-meus-pedidos">Meus pedidos</h2>
+                <p id="sem-pedidos">Você ainda não fez nenhum pedido.</p>
+                <ul id="meus-pedidos" class="lista-pedidos"></ul>
             </section>
 
         </main>

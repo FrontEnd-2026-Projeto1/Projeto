@@ -42,6 +42,34 @@
     background: #e6edf3;
 }
 
-.status-pedido {
+.cartao-pedidos h2 {
+    margin-top: 0;
+}
+
+.lista-pedidos {
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+    list-style: none;
+}
+
+.pedido-historico {
+    padding: 14px;
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+}
+
+.pedido-historico summary {
+    color: #193e60;
+    cursor: pointer;
     font-weight: bold;
+}
+
+.pedido-historico ul {
+    padding-left: 20px;
+}
+
+.pedido-historico p {
+    overflow-wrap: anywhere;
 }

@@ -23,8 +23,10 @@ import {
 } from "./utils.js";
 import { getCart, mergeVisitorCart } from "./cart.js";
 import { setupCart } from "./cart-ui.js";
+import { setupCatalog } from "./catalog-ui.js";
+import { setupCheckout, setupCustomerOrderHistory } from "./checkout-ui.js";
 
-const SESSION_PROTECTED_PAGES = new Set(["perfil.html", "relatorios.html"]);
+const SESSION_PROTECTED_PAGES = new Set(["perfil.html", "relatorios.html", "finalizar-compra.html"]);
 let activeSession = null;
 let handledExpiration = false;
 let refreshCart = () => {};
@@ -180,6 +182,9 @@ function safeReturnTarget(profile) {
             return "index.html";
         }
         if (target.pathname.endsWith("/relatorios.html") && profile !== "administrador") {
+            return "index.html";
+        }
+        if (target.pathname.endsWith("/finalizar-compra.html") && profile !== "cliente") {
             return "index.html";
         }
         return `${target.pathname}${target.search}${target.hash}`;
@@ -501,6 +506,10 @@ function enforcePageAccess(session, expired = false) {
         loginRedirect("acesso-negado");
         return false;
     }
+    if (page === "finalizar-compra.html" && session && session.perfil !== "cliente") {
+        window.location.replace("index.html");
+        return false;
+    }
     return true;
 }
 
@@ -581,10 +590,18 @@ async function startApplication() {
         setupRegistrationForm();
         setupLoginForm();
         setupProfileForm(state.session);
+        setupCustomerOrderHistory(state.session);
+        setupCatalog();
         refreshCart = setupCart(
             () => activeSession?.perfil === "cliente" ? activeSession.userId : null,
             reportOperationError,
             showNotice
+        );
+        setupCheckout(
+            state.session,
+            getSessionCustomer(state.session),
+            reportOperationError,
+            refreshCart
         );
         setupSessionManagement();
     } catch (error) {
