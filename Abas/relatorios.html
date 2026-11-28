@@ -26,75 +26,96 @@
                     <h1>Área administrativa</h1>
                     <p>Relatórios e consultas da AdriExpress</p>
                 </div>
-                <p class="emissao-relatorio"><strong>Emitido em</strong>
-                    <br>
-                    13/10/2026 às 16h30</p>
+                <p class="emissao-relatorio" id="emissao-relatorio"></p>
             </section>
-            <section class="secao-admin">
+
+            <section class="secao-admin" aria-labelledby="titulo-indicadores">
+                <div class="cabecalho-tabela">
+                    <div>
+                        <p class="sobretitulo">Visão geral</p>
+                        <h2 id="titulo-indicadores">Indicadores</h2>
+                    </div>
+                </div>
+                <div class="grade-indicadores" id="indicadores"></div>
+                <div class="painel-grafico">
+                    <h3>Vendas nos últimos 7 dias</h3>
+                    <div id="grafico-vendas" role="img" aria-label="Gráfico de vendas nos últimos sete dias"></div>
+                </div>
+            </section>
+
+            <section class="secao-admin" aria-labelledby="titulo-clientes">
                 <div class="cabecalho-tabela">
                     <div>
                         <p class="sobretitulo">Base de clientes</p>
-                        <h2>Relatório de clientes</h2>
+                        <h2 id="titulo-clientes">Relatório de clientes</h2>
                     </div>
                     <form class="busca-relatorio" id="busca-clientes">
                         <label class="rotulo-oculto" for="criterio-cliente">Buscar cliente por</label>
                         <select id="criterio-cliente" name="criterio">
-                            <option>Nome</option>
-                            <option>ID</option>
-                            <option>E-mail</option>
-                            <option>CPF</option>
+                            <option value="nome">Nome</option>
+                            <option value="id">ID</option>
+                            <option value="email">E-mail</option>
+                            <option value="cpf">CPF</option>
                         </select>
                         <label class="rotulo-oculto" for="termo-cliente">Termo de busca</label>
-                        <input id="termo-cliente" name="termo" type="text">
-                        <button class="botao botao-secundario" type="button">Buscar</button>
+                        <input id="termo-cliente" name="termo" type="search" autocomplete="off">
+                        <button class="botao botao-secundario" type="submit">Buscar</button>
                     </form>
                 </div>
+                <p class="resumo-tabela" id="resumo-clientes" aria-live="polite"></p>
                 <div class="tabela-wrapper">
                     <table class="tabela-padrao">
-                        <caption>Clientes cadastrados — dados de demonstração</caption>
+                        <caption>Clientes cadastrados</caption>
                         <thead>
                             <tr>
-                                <th scope="col">ID</th>
-                                <th scope="col">Nome</th>
-                                <th scope="col">E-mail</th>
-                                <th scope="col">CPF</th>
+                                <th scope="col" data-ordenar-cliente="id" aria-sort="none"><button class="botao-ordenacao" type="button">ID</button></th>
+                                <th scope="col" data-ordenar-cliente="nome" aria-sort="ascending"><button class="botao-ordenacao" type="button">Nome</button></th>
+                                <th scope="col" data-ordenar-cliente="email" aria-sort="none"><button class="botao-ordenacao" type="button">E-mail</button></th>
+                                <th scope="col" data-ordenar-cliente="cpf" aria-sort="none"><button class="botao-ordenacao" type="button">CPF</button></th>
+                                <th scope="col">Situação</th>
+                                <th scope="col">Ação</th>
                             </tr>
                         </thead>
-                        <tbody>
-                            <tr>
-                                <th scope="row"></th>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                            </tr>
-                        </tbody>
-
+                        <tbody id="linhas-clientes"></tbody>
                     </table>
                 </div>
+                <nav class="paginacao-relatorio" aria-label="Paginação de clientes">
+                    <button class="botao botao-secundario" id="pagina-anterior" type="button">Anterior</button>
+                    <span id="pagina-clientes" aria-live="polite"></span>
+                    <button class="botao botao-secundario" id="pagina-proxima" type="button">Próxima</button>
+                </nav>
+                <button class="botao botao-secundario botao-exportar" id="exportar-clientes" type="button">Exportar clientes CSV</button>
             </section>
-            <section class="secao-admin">
+
+            <section class="secao-admin" aria-labelledby="titulo-compras">
                 <div class="cabecalho-tabela">
                     <div>
                         <p class="sobretitulo">Vendas</p>
-                        <h2>Relatório de compras</h2>
+                        <h2 id="titulo-compras">Relatório de compras</h2>
                     </div>
-                    <form class="busca-relatorio" id="busca-compras">
-                        <label class="rotulo-oculto" for="criterio-compra">Buscar compra por</label>
-                        <select id="criterio-compra" name="criterio">
-                            <option>ID</option>
-                            <option>Cliente</option>
-                            <option>Data</option>
-                            <option>Valor</option>
-                            <option>Produto</option>
-                        </select>
-                        <label class="rotulo-oculto" for="termo-compra">Termo de busca</label>
-                        <input id="termo-compra" name="termo" type="text">
-                        <button class="botao botao-secundario" type="button">Buscar</button>
-                    </form>
+                    <div class="acoes-relatorio">
+                        <button class="botao botao-secundario" id="exportar-compras" type="button">Exportar compras CSV</button>
+                        <button class="botao botao-secundario" id="imprimir-relatorio" type="button">Imprimir / salvar em PDF</button>
+                    </div>
                 </div>
+                <form class="filtros-compras" id="busca-compras">
+                    <label>ID do pedido<input name="id" type="search" autocomplete="off"></label>
+                    <label>Cliente<input name="cliente" type="search" autocomplete="off"></label>
+                    <label>Produto<input name="produto" type="search" autocomplete="off"></label>
+                    <label>Data inicial<input name="dataInicial" type="date"></label>
+                    <label>Data final<input name="dataFinal" type="date"></label>
+                    <label>Valor mínimo<input name="valorMinimo" type="number" min="0" step="0.01"></label>
+                    <label>Valor máximo<input name="valorMaximo" type="number" min="0" step="0.01"></label>
+                    <div class="filtro-acoes">
+                        <button class="botao" type="submit">Filtrar</button>
+                        <button class="botao botao-secundario" id="limpar-filtros-compras" type="reset">Limpar filtros</button>
+                    </div>
+                    <p class="mensagem-formulario" id="erro-filtros-compras" role="status" aria-live="polite"></p>
+                </form>
+                <p class="resumo-tabela" id="resumo-compras" aria-live="polite"></p>
                 <div class="tabela-wrapper">
                     <table class="tabela-padrao">
-                        <caption>Compras realizadas — dados de demonstração</caption>
+                        <caption>Compras registradas</caption>
                         <thead>
                             <tr>
                                 <th scope="col">ID da compra</th>
@@ -103,25 +124,65 @@
                                 <th scope="col">Qtd.</th>
                                 <th scope="col">Total</th>
                                 <th scope="col">Data</th>
+                                <th scope="col">Status</th>
+                                <th scope="col">Detalhes</th>
                             </tr>
                         </thead>
-                        <tbody>
+                        <tbody id="linhas-compras"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="secao-admin secao-mensagens" aria-labelledby="titulo-mensagens">
+                <div class="cabecalho-tabela">
+                    <div>
+                        <p class="sobretitulo">Atendimento</p>
+                        <h2 id="titulo-mensagens">Mensagens de contato</h2>
+                    </div>
+                </div>
+                <div class="tabela-wrapper">
+                    <table class="tabela-padrao">
+                        <caption>Mensagens recebidas</caption>
+                        <thead>
                             <tr>
-                                <th scope="row"></th>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
+                                <th scope="col">Data</th>
+                                <th scope="col">Nome</th>
+                                <th scope="col">E-mail</th>
+                                <th scope="col">Mensagem</th>
+                                <th scope="col">Situação</th>
+                                <th scope="col">Ação</th>
                             </tr>
-                        </tbody>
+                        </thead>
+                        <tbody id="linhas-mensagens"></tbody>
                     </table>
                 </div>
             </section>
         </main>
         <footer class="rodape rodape-admin">
-            <p>AdriExpress · Área administrativa</p> <small>Relatórios com dados fictícios para fins acadêmicos.</small>
+            <p>AdriExpress · Relatórios administrativos</p>
+            <small id="responsavel-relatorio"></small>
         </footer>
+
+        <dialog class="dialogo-confirmacao dialogo-admin" id="detalhe-compra" aria-labelledby="titulo-detalhe-compra">
+            <h2 id="titulo-detalhe-compra">Detalhes da compra</h2>
+            <div id="conteudo-detalhe-compra"></div>
+            <form id="form-status-compra">
+                <label for="novo-status-compra">Status do pedido</label>
+                <select id="novo-status-compra" name="status">
+                    <option>Aguardando pagamento</option>
+                    <option>Pago</option>
+                    <option>Enviado</option>
+                    <option>Entregue</option>
+                    <option>Cancelado</option>
+                </select>
+                <div class="acoes-dialogo">
+                    <button class="botao botao-secundario" id="fechar-detalhe-compra" type="button">Fechar</button>
+                    <button class="botao" id="salvar-status-compra" type="submit">Salvar status</button>
+                </div>
+                <p class="mensagem-formulario" id="mensagem-status-compra" role="status" aria-live="polite"></p>
+            </form>
+        </dialog>
+
         <script type="module" src="../Scripts/app.js"></script>
     </body>
 </html>

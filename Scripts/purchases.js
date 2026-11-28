@@ -38,10 +38,69 @@ export function getPurchaseById(purchaseId) {
     return readPurchaseStore().compras.find((purchase) => purchase.id === purchaseId) ?? null;
 }
 
+export function getAllPurchases() {
+    return readPurchaseStore().compras
+        .slice()
+        .sort((a, b) => new Date(b.data).getTime() - new Date(a.data).getTime());
+}
+
 export function getCustomerPurchases(customerId) {
     return readPurchaseStore().compras
         .filter((purchase) => purchase.cliente.id === customerId)
         .sort((a, b) => new Date(b.data).getTime() - new Date(a.data).getTime());
+}
+
+export function updatePurchaseStatus(purchaseId, status) {
+    const allowedStatuses = ["Aguardando pagamento", "Pago", "Enviado", "Entregue", "Cancelado"];
+    if (!allowedStatuses.includes(status)) {
+        throw new Error("O status informado não é válido.");
+    }
+
+    const store = readPurchaseStore();
+    const index = store.compras.findIndex((purchase) => purchase.id === purchaseId);
+    if (index < 0) {
+        throw new Error("A compra não foi encontrada.");
+    }
+
+    const purchase = store.compras[index];
+    if (purchase.status === "Cancelado") {
+        throw new Error("Uma compra cancelada não pode ser alterada.");
+    }
+    if (status === "Aguardando pagamento" && purchase.status !== status) {
+        throw new Error("Não é possível reabrir um pedido como aguardando pagamento.");
+    }
+    if (purchase.status === status) return purchase;
+
+    const updatedStore = {
+        ...store,
+        compras: store.compras.map((item, itemIndex) => (
+            itemIndex === index ? { ...item, status } : item
+        )),
+        estoque: { ...store.estoque }
+    };
+
+    if (status === "Cancelado") {
+        const returnedQuantities = new Map();
+        purchase.itens.forEach((item) => {
+            const product = getProduct(item.id);
+            if (!product || !Number.isSafeInteger(item.quantidade) || item.quantidade < 1) {
+                throw new Error("Os itens salvos nesta compra estão inválidos.");
+            }
+            returnedQuantities.set(item.id, (returnedQuantities.get(item.id) ?? 0) + item.quantidade);
+        });
+        returnedQuantities.forEach((quantity, productId) => {
+            const product = getProduct(productId);
+            const currentStock = store.estoque[productId] ?? product.stock;
+            const restoredStock = currentStock + quantity;
+            if (!Number.isSafeInteger(currentStock) || currentStock < 0 || restoredStock > product.stock) {
+                throw new Error(`Não foi possível devolver ${product.name} ao estoque.`);
+            }
+            updatedStore.estoque[productId] = restoredStock;
+        });
+    }
+
+    writeJSON(STORAGE_KEYS.purchases, updatedStore);
+    return updatedStore.compras[index];
 }
 
 function validateAddress(address) {
