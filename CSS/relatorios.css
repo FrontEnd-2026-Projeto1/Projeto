@@ -80,6 +80,177 @@
     background: #e6edf3;
 }
 
+.resumo-tabela {
+    margin: -4px 0 10px;
+    color: #52616e;
+}
+
+.botao-ordenacao {
+    padding: 2px 0;
+    border: 0;
+    color: inherit;
+    background: transparent;
+    font: inherit;
+    font-weight: bold;
+    text-align: left;
+}
+
+.botao-ordenacao:hover {
+    color: var(--azul);
+    text-decoration: underline;
+}
+
+.estado-vazio {
+    padding: 18px !important;
+    color: #52616e;
+    text-align: center;
+}
+
+.paginacao-relatorio, .acoes-relatorio, .filtro-acoes {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.paginacao-relatorio {
+    justify-content: flex-end;
+    margin: 14px 0;
+}
+
+.paginacao-relatorio span {
+    min-width: 100px;
+    text-align: center;
+}
+
+.botao-exportar {
+    margin-top: 8px;
+}
+
+.grade-indicadores {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.cartao-indicador, .painel-grafico {
+    padding: 18px;
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    background: white;
+}
+
+.cartao-indicador h3, .painel-grafico h3 {
+    margin: 0;
+    color: #52616e;
+    font-size: 1rem;
+}
+
+.cartao-indicador > p {
+    margin: 12px 0 0;
+    color: var(--azul);
+    font-size: 1.5rem;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.cartao-mais-vendidos {
+    grid-column: 1 / -1;
+}
+
+.cartao-mais-vendidos ol {
+    margin: 12px 0 0;
+    padding-left: 22px;
+    line-height: 1.8;
+}
+
+.painel-grafico {
+    margin-top: 14px;
+}
+
+#grafico-vendas {
+    width: 100%;
+    overflow-x: auto;
+}
+
+#grafico-vendas svg {
+    display: block;
+    width: 100%;
+    min-width: 560px;
+    height: auto;
+    margin-top: 10px;
+}
+
+.filtros-compras {
+    margin-bottom: 16px;
+    padding: 16px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: end;
+    gap: 12px;
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    background: white;
+}
+
+.filtros-compras label {
+    display: grid;
+    gap: 6px;
+}
+
+.filtros-compras input, .filtros-compras select {
+    width: 100%;
+    min-width: 0;
+    padding: 9px;
+    border: 1px solid #aaa;
+    border-radius: 8px;
+}
+
+.filtro-acoes {
+    grid-column: 1 / -1;
+}
+
+.filtros-compras .mensagem-formulario {
+    grid-column: 1 / -1;
+    margin: 0;
+}
+
+.dialogo-admin {
+    max-height: min(90vh, 760px);
+    overflow-y: auto;
+}
+
+.dialogo-admin h2 {
+    margin-top: 0;
+    color: #193e60;
+}
+
+.dialogo-admin > div p {
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+}
+
+.dialogo-admin ul {
+    padding-left: 22px;
+}
+
+.dialogo-admin form label {
+    display: block;
+    margin: 16px 0 6px;
+    font-weight: bold;
+}
+
+.dialogo-admin form select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #aaa;
+    border-radius: 8px;
+}
+
+.dialogo-admin .acoes-dialogo {
+    margin-top: 14px;
+}
+
 @media (max-width: 767px) {
     .cabecalho-relatorio, .cabecalho-tabela {
         align-items: flex-start;
@@ -89,6 +260,22 @@
     .busca-relatorio {
         width: 100%;
         flex-wrap: wrap;
+    }
+
+    .grade-indicadores {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .filtros-compras {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .acoes-relatorio {
+        width: 100%;
+    }
+
+    .acoes-relatorio .botao {
+        flex: 1;
     }
 
 }
@@ -103,19 +290,71 @@
         max-width: none;
     }
 
+    .grade-indicadores, .filtros-compras {
+        grid-template-columns: 1fr;
+    }
+
 }
 
 @media print {
-    .cabecalho-admin, .rodape-admin, .busca-relatorio {
+    .cabecalho-admin, .busca-relatorio, .filtros-compras,
+    .paginacao-relatorio, .botao-exportar, .acoes-relatorio, .botao-bloqueio,
+    #titulo-indicadores, #grafico-vendas, #linhas-mensagens, #titulo-mensagens,
+    #imprimir-relatorio, #exportar-clientes, #exportar-compras, #detalhe-compra {
+        display: none;
+    }
+
+    .secao-mensagens {
         display: none;
     }
 
     .pagina-admin {
         width: 100%;
+        max-width: none;
+        padding: 0;
+    }
+
+    body, .cartao-indicador, .painel-grafico, .cabecalho-relatorio {
+        color: #111;
+        background: white;
     }
 
     .cabecalho-relatorio {
         border-bottom: 1px solid #333;
+    }
+
+    .rodape-admin {
+        display: block;
+        padding: 8px 0;
+        border-top: 1px solid #333;
+        color: #111;
+        background: white;
+        text-align: left;
+    }
+
+    .secao-admin {
+        margin: 14px 0;
+        break-inside: auto;
+    }
+
+    .tabela-wrapper {
+        overflow: visible;
+    }
+
+    .tabela-padrao {
+        font-size: 9pt;
+    }
+
+    .tabela-padrao th, .tabela-padrao td {
+        padding: 5px;
+    }
+
+    .tabela-padrao thead {
+        display: table-header-group;
+    }
+
+    .tabela-padrao tr {
+        break-inside: avoid;
     }
 
 }
