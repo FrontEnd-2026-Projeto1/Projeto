@@ -4,7 +4,8 @@ export const STORAGE_KEYS = Object.freeze({
     session: "loja:sessao",
     loginLock: "loja:login-bloqueio",
     cart: "loja:carrinho",
-    purchases: "loja:compras"
+    purchases: "loja:compras",
+    contactMessages: "loja:mensagens-contato"
 });
 
 export function readJSON(key, fallback) {

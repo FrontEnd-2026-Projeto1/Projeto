@@ -25,6 +25,7 @@ import { getCart, mergeVisitorCart } from "./cart.js";
 import { setupCart } from "./cart-ui.js";
 import { setupCatalog } from "./catalog-ui.js";
 import { setupCheckout, setupCustomerOrderHistory } from "./checkout-ui.js";
+import { setupAdminDashboard, setupContactForm } from "./admin.js";
 
 const SESSION_PROTECTED_PAGES = new Set(["perfil.html", "relatorios.html", "finalizar-compra.html"]);
 let activeSession = null;
@@ -592,6 +593,8 @@ async function startApplication() {
         setupProfileForm(state.session);
         setupCustomerOrderHistory(state.session);
         setupCatalog();
+        setupAdminDashboard(state.session, getSessionCustomer(state.session), reportOperationError);
+        setupContactForm(showNotice, reportOperationError);
         refreshCart = setupCart(
             () => activeSession?.perfil === "cliente" ? activeSession.userId : null,
             reportOperationError,

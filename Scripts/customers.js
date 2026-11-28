@@ -183,6 +183,24 @@ export function deleteCustomer(id) {
     writeJSON(STORAGE_KEYS.customers, updated);
 }
 
+export function setCustomerBlocked(id, blocked) {
+    if (typeof blocked !== "boolean") {
+        throw new Error("A situação de bloqueio informada é inválida.");
+    }
+
+    const customers = getCustomers();
+    const index = customers.findIndex((customer) => customer.id === id);
+    if (index < 0 || customers[index].perfil !== "cliente") {
+        throw new Error("O cliente não foi encontrado.");
+    }
+
+    const updated = customers.map((customer, customerIndex) => (
+        customerIndex === index ? { ...customer, bloqueado: blocked } : customer
+    ));
+    writeJSON(STORAGE_KEYS.customers, updated);
+    return updated[index];
+}
+
 export async function verifyCustomerPassword(customer, password) {
     return verifyPassword(password, customer.salt, customer.passwordHash);
 }
