@@ -26,9 +26,12 @@ import { setupCart } from "./cart-ui.js";
 import { setupCatalog } from "./catalog-ui.js";
 import { setupCheckout, setupCustomerOrderHistory } from "./checkout-ui.js";
 import { setupAdminDashboard, setupContactForm } from "./admin.js";
+import { readJSON, writeJSON, STORAGE_KEYS } from "./storage.js";
 
 const SESSION_PROTECTED_PAGES = new Set(["perfil.html", "relatorios.html", "finalizar-compra.html"]);
 let activeSession = null;
+let activeTheme = "light";
+let hasSavedTheme = false;
 let handledExpiration = false;
 let refreshCart = () => {};
 
@@ -56,6 +59,65 @@ function reportOperationError(error, region) {
     } else {
         showNotice("Não foi possível abrir a página. Tente novamente.", "erro");
     }
+}
+
+function applyTheme(theme) {
+    activeTheme = theme;
+    document.documentElement.dataset.tema = theme;
+}
+
+function setupTheme() {
+    const savedTheme = readJSON(STORAGE_KEYS.theme, null);
+    if (savedTheme !== null && savedTheme !== "light" && savedTheme !== "dark") {
+        throw new Error("A preferência de tema salva está em formato inválido.");
+    }
+
+    hasSavedTheme = savedTheme !== null;
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)");
+    applyTheme(savedTheme ?? (prefersDark.matches ? "dark" : "light"));
+
+    prefersDark.addEventListener("change", (event) => {
+        if (!hasSavedTheme) {
+            applyTheme(event.matches ? "dark" : "light");
+            updateNavigation(activeSession);
+        }
+    });
+
+    window.addEventListener("storage", (event) => {
+        if (event.key !== STORAGE_KEYS.theme) return;
+        try {
+            const theme = event.newValue === null ? null : JSON.parse(event.newValue);
+            if (theme !== null && theme !== "light" && theme !== "dark") {
+                throw new Error("A preferência de tema recebida está em formato inválido.");
+            }
+            hasSavedTheme = theme !== null;
+            applyTheme(theme ?? (prefersDark.matches ? "dark" : "light"));
+            updateNavigation(activeSession);
+        } catch (error) {
+            reportOperationError(error);
+        }
+    });
+}
+
+function createThemeButton() {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "botao-tema auth-gerado";
+    button.setAttribute("aria-label", "Alternar tema claro ou escuro");
+    button.setAttribute("aria-pressed", String(activeTheme === "dark"));
+    button.textContent = activeTheme === "dark" ? "Tema claro" : "Tema escuro";
+    button.addEventListener("click", () => {
+        const theme = activeTheme === "dark" ? "light" : "dark";
+        try {
+            writeJSON(STORAGE_KEYS.theme, theme);
+            hasSavedTheme = true;
+            applyTheme(theme);
+            updateNavigation(activeSession);
+        } catch (error) {
+            reportOperationError(error);
+        }
+    });
+    return button;
 }
 
 function clearFieldErrors(form) {
@@ -444,6 +506,7 @@ function updateNavigation(session) {
     cartCount.textContent = String(itemCount);
     cartLink.append(cartCount);
     linksGroup.append(cartLink);
+    accountGroup.append(createThemeButton());
 
     const customer = getSessionCustomer(session);
     const addLink = (label, href, className = "") => {
@@ -577,6 +640,7 @@ function setupSessionManagement() {
 
 async function startApplication() {
     try {
+        setupTheme();
         await seedAdministrator();
         const state = getSessionState();
         activeSession = state.session;

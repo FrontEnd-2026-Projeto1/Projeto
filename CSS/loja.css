@@ -6,7 +6,7 @@
     gap: 10px;
     align-items: end;
     border-radius: 8px;
-    background: white;
+    background: var(--superficie);
 }
 
 .filtros-catalogo label {
@@ -17,8 +17,10 @@
 .filtros-catalogo input, .filtros-catalogo select {
     width: 100%;
     padding: 10px;
-    border: 1px solid #aaa;
+    border: 1px solid var(--borda-campo);
     border-radius: 8px;
+    color: var(--texto);
+    background: var(--fundo-campo);
 }
 
 .grade-produtos {
@@ -31,7 +33,7 @@
     overflow: hidden;
     border: 1px solid var(--borda);
     border-radius: 8px;
-    background: white;
+    background: var(--superficie);
 }
 
 .cartao-produto > img {
@@ -51,7 +53,7 @@
 
 .produto-corpo p {
     min-height: 42px;
-    color: #555;
+    color: var(--texto-suave);
 }
 
 .produto-corpo strong {
@@ -66,8 +68,8 @@
 .mensagem-catalogo {
     padding: 18px;
     border-radius: 8px;
-    color: #193e60;
-    background: white;
+    color: var(--texto-titulo);
+    background: var(--superficie);
     text-align: center;
 }
 
@@ -91,7 +93,7 @@
 }
 
 .categoria-tag {
-    color: #555;
+    color: var(--texto-suave);
     font-size: .8rem;
 }
 
@@ -188,8 +190,10 @@
 .formulario-carrinho input {
     min-width: 0;
     padding: 10px;
-    border: 1px solid #aaa;
+    border: 1px solid var(--borda-campo);
     border-radius: 8px;
+    color: var(--texto);
+    background: var(--fundo-campo);
 }
 
 .formulario-carrinho p {

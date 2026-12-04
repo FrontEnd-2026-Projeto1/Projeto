@@ -18,7 +18,7 @@
 .etapas-checkout li {
     padding: 10px;
     border-bottom: 3px solid var(--borda);
-    color: #52616e;
+    color: var(--texto-muted);
     text-align: center;
 }
 
@@ -66,8 +66,10 @@
     width: 100%;
     min-width: 0;
     padding: 10px;
-    border: 1px solid #aaa;
+    border: 1px solid var(--borda-campo);
     border-radius: 8px;
+    color: var(--texto);
+    background: var(--fundo-campo);
 }
 
 .opcoes-pagamento, .dados-cartao {

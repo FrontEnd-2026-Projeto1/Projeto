@@ -11,14 +11,10 @@
     margin-bottom: 0;
 }
 
-.formulario-padrao input[readonly] {
-    background: #eee;
-}
-
 .tabela-wrapper {
     margin-bottom: 24px;
     overflow-x: auto;
-    background: white;
+    background: var(--superficie);
 }
 
 .tabela-padrao {
@@ -39,7 +35,7 @@
 }
 
 .tabela-padrao thead {
-    background: #e6edf3;
+    background: var(--superficie-secundaria);
 }
 
 .cartao-pedidos h2 {
@@ -61,7 +57,7 @@
 }
 
 .pedido-historico summary {
-    color: #193e60;
+    color: var(--texto-titulo);
     cursor: pointer;
     font-weight: bold;
 }

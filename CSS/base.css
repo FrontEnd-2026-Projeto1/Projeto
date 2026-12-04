@@ -2,9 +2,59 @@
     --azul: #174a78;
     --fundo: #f4f6f8;
     --borda: #d5dce3;
+    --superficie: #fff;
+    --superficie-secundaria: #e6edf3;
+    --texto: #222;
+    --texto-suave: #555;
+    --texto-muted: #52616e;
+    --texto-titulo: #193e60;
+    --texto-sobretitulo: #42627e;
+    --link: #174a78;
+    --borda-campo: #aaa;
+    --fundo-campo: #fff;
+    --fundo-desabilitado: #eee;
+    --azul-claro: #edf4f9;
     font-family: Arial, sans-serif;
-    color: #222;
+    color: var(--texto);
     background: var(--fundo);
+}
+
+:root[data-tema="dark"] {
+    color-scheme: dark;
+    --fundo: #151d25;
+    --borda: #43515e;
+    --superficie: #202b35;
+    --superficie-secundaria: #2a3946;
+    --texto: #e8edf2;
+    --texto-suave: #c1cbd4;
+    --texto-muted: #aebbc6;
+    --texto-titulo: #c7dff2;
+    --texto-sobretitulo: #b1c9dd;
+    --link: #9dc9ed;
+    --borda-campo: #647483;
+    --fundo-campo: #18232d;
+    --fundo-desabilitado: #303c47;
+    --azul-claro: #2b3d4d;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-tema]) {
+        color-scheme: dark;
+        --fundo: #151d25;
+        --borda: #43515e;
+        --superficie: #202b35;
+        --superficie-secundaria: #2a3946;
+        --texto: #e8edf2;
+        --texto-suave: #c1cbd4;
+        --texto-muted: #aebbc6;
+        --texto-titulo: #c7dff2;
+        --texto-sobretitulo: #b1c9dd;
+        --link: #9dc9ed;
+        --borda-campo: #647483;
+        --fundo-campo: #18232d;
+        --fundo-desabilitado: #303c47;
+        --azul-claro: #2b3d4d;
+    }
 }
 
 * {
@@ -17,6 +67,8 @@ body {
     margin: 0;
     display: flex;
     flex-direction: column;
+    color: var(--texto);
+    background: var(--fundo);
 }
 
 img {
@@ -24,7 +76,7 @@ img {
 }
 
 a {
-    color: var(--azul);
+    color: var(--link);
 }
 
 a:hover {
@@ -152,7 +204,7 @@ button {
     padding: 2px 5px;
     border-radius: 999px;
     color: var(--azul);
-    background: white;
+    background: var(--superficie);
     font-size: .8rem;
     font-weight: bold;
     text-align: center;
@@ -221,7 +273,7 @@ button {
     border: 2px solid white;
     border-radius: 999px;
     color: var(--azul);
-    background: white;
+    background: var(--superficie);
     font-size: .75rem;
     font-weight: bold;
     line-height: 14px;
@@ -230,8 +282,8 @@ button {
 
 .aviso-global {
     padding: 12px 20px;
-    color: #193e60;
-    background: #e6edf3;
+    color: var(--texto-titulo);
+    background: var(--superficie-secundaria);
     text-align: center;
 }
 
@@ -252,7 +304,7 @@ button {
 
 .mensagem-formulario {
     margin: 4px 0;
-    color: #193e60;
+    color: var(--texto-titulo);
 }
 
 .mensagem-formulario:empty {
@@ -277,7 +329,8 @@ button {
     padding: 24px;
     border: 1px solid var(--borda);
     border-radius: 10px;
-    color: #222;
+    color: var(--texto);
+    background: var(--superficie);
 }
 
 .dialogo-carrinho {
@@ -290,7 +343,7 @@ button {
 
 .dialogo-carrinho h2 {
     margin: 0;
-    color: #193e60;
+    color: var(--texto-titulo);
     font-size: 1.5rem;
     text-align: center;
 }
@@ -321,7 +374,7 @@ button {
 }
 
 .descricao-detalhe-produto {
-    color: #555;
+    color: var(--texto-suave);
 }
 
 .preco-detalhe-produto {
@@ -332,7 +385,7 @@ button {
 }
 
 .estoque-detalhe-produto {
-    color: #52616e;
+    color: var(--texto-muted);
 }
 
 .dialogo-produto .acoes-dialogo {
@@ -362,7 +415,7 @@ button {
     gap: 14px;
     border: 1px solid #e1e8ee;
     border-radius: 12px;
-    background: #f7f9fb;
+    background: var(--superficie-secundaria);
     text-align: left;
 }
 
@@ -371,7 +424,7 @@ button {
     height: 72px;
     flex: 0 0 auto;
     border-radius: 9px;
-    background: white;
+    background: var(--superficie);
     object-fit: cover;
 }
 
@@ -382,18 +435,18 @@ button {
 }
 
 .detalhes-produto-confirmacao strong {
-    color: #193e60;
+    color: var(--texto-titulo);
     line-height: 1.35;
     overflow-wrap: anywhere;
 }
 
 .preco-produto-confirmacao {
-    color: #52616e;
+    color: var(--texto-muted);
     font-size: .95rem;
 }
 
 .rotulo-quantidade-confirmacao {
-    color: #193e60;
+    color: var(--texto-titulo);
     font-weight: bold;
     font-size: .95rem;
 }
@@ -412,7 +465,7 @@ button {
     border: 1px solid #c8d6e2;
     border-radius: 50%;
     color: var(--azul);
-    background: white;
+    background: var(--superficie);
     font-size: 1.7rem;
     font-weight: bold;
     line-height: 1;
@@ -468,11 +521,11 @@ button {
 
 .botao-confirmacao-nao {
     color: var(--azul);
-    background: white;
+    background: var(--superficie);
 }
 
 .botao-confirmacao-nao:hover {
-    background: #edf4f9;
+    background: var(--azul-claro);
 }
 
 .botao-confirmacao-sim {
@@ -515,12 +568,12 @@ button {
 }
 
 h1, h2, h3 {
-    color: #193e60;
+    color: var(--texto-titulo);
 }
 
 .sobretitulo {
     margin-bottom: 6px;
-    color: #42627e;
+    color: var(--texto-sobretitulo);
     font-size: .85rem;
     font-weight: bold;
 }
@@ -548,7 +601,7 @@ h1, h2, h3 {
 
 .botao-secundario {
     color: var(--azul);
-    background: white;
+    background: var(--superficie);
 }
 
 .botao-cheio {
@@ -559,7 +612,7 @@ h1, h2, h3 {
     padding: 20px;
     border: 1px solid var(--borda);
     border-radius: 10px;
-    background: white;
+    background: var(--superficie);
 }
 
 .rodape {
@@ -584,8 +637,51 @@ h1, h2, h3 {
 .formulario-padrao input, .formulario-padrao select, .formulario-padrao textarea, .form-contato input, .form-contato textarea {
     width: 100%;
     padding: 10px;
-    border: 1px solid #aaa;
+    border: 1px solid var(--borda-campo);
     border-radius: 8px;
+    color: var(--texto);
+    background: var(--fundo-campo);
+}
+
+.formulario-padrao input[readonly] {
+    background: var(--fundo-desabilitado);
+}
+
+.botao-tema {
+    padding: 8px 10px;
+    border: 1px solid rgb(255 255 255 / 55%);
+    border-radius: 7px;
+    color: white;
+    background: transparent;
+    font: inherit;
+}
+
+.botao-tema:hover {
+    background: rgb(255 255 255 / 12%);
+}
+
+.botao-tema:focus-visible {
+    outline-color: #d58b18;
+}
+
+:root[data-tema="dark"] .botao-tema,
+:root[data-tema="dark"] .botao-secundario,
+:root[data-tema="dark"] .botao-ajuste-quantidade {
+    color: var(--link);
+}
+
+:root[data-tema="dark"] .erro-campo,
+:root[data-tema="dark"] .mensagem-formulario[data-tipo="erro"] {
+    color: #ff9a9a;
+}
+
+:root[data-tema="dark"] .aviso-global[data-tipo="erro"] {
+    color: #ffd1d1;
+    background: #512e33;
+}
+
+:root[data-tema="dark"] .formulario-padrao [aria-invalid="true"] {
+    border-color: #ff8585;
 }
 
 .formulario-padrao textarea, .form-contato textarea {

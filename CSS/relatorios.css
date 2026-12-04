@@ -8,7 +8,7 @@
     display: flex;
     justify-content: space-between;
     border-radius: 8px;
-    background: white;
+    background: var(--superficie);
 }
 
 .cabecalho-relatorio h1 {
@@ -38,8 +38,10 @@
 
 .busca-relatorio input, .busca-relatorio select {
     padding: 10px;
-    border: 1px solid #aaa;
+    border: 1px solid var(--borda-campo);
     border-radius: 8px;
+    color: var(--texto);
+    background: var(--fundo-campo);
 }
 
 .busca-relatorio input {
@@ -56,7 +58,7 @@
 
 .tabela-wrapper {
     overflow-x: auto;
-    background: white;
+    background: var(--superficie);
 }
 
 .tabela-padrao {
@@ -77,12 +79,12 @@
 }
 
 .tabela-padrao thead {
-    background: #e6edf3;
+    background: var(--superficie-secundaria);
 }
 
 .resumo-tabela {
     margin: -4px 0 10px;
-    color: #52616e;
+    color: var(--texto-muted);
 }
 
 .botao-ordenacao {
@@ -102,7 +104,7 @@
 
 .estado-vazio {
     padding: 18px !important;
-    color: #52616e;
+    color: var(--texto-muted);
     text-align: center;
 }
 
@@ -137,12 +139,12 @@
     padding: 18px;
     border: 1px solid var(--borda);
     border-radius: 8px;
-    background: white;
+    background: var(--superficie);
 }
 
 .cartao-indicador h3, .painel-grafico h3 {
     margin: 0;
-    color: #52616e;
+    color: var(--texto-muted);
     font-size: 1rem;
 }
 
@@ -190,7 +192,7 @@
     gap: 12px;
     border: 1px solid var(--borda);
     border-radius: 8px;
-    background: white;
+    background: var(--superficie);
 }
 
 .filtros-compras label {
@@ -202,8 +204,10 @@
     width: 100%;
     min-width: 0;
     padding: 9px;
-    border: 1px solid #aaa;
+    border: 1px solid var(--borda-campo);
     border-radius: 8px;
+    color: var(--texto);
+    background: var(--fundo-campo);
 }
 
 .filtro-acoes {
@@ -222,7 +226,7 @@
 
 .dialogo-admin h2 {
     margin-top: 0;
-    color: #193e60;
+    color: var(--texto-titulo);
 }
 
 .dialogo-admin > div p {
@@ -243,8 +247,10 @@
 .dialogo-admin form select {
     width: 100%;
     padding: 10px;
-    border: 1px solid #aaa;
+    border: 1px solid var(--borda-campo);
     border-radius: 8px;
+    color: var(--texto);
+    background: var(--fundo-campo);
 }
 
 .dialogo-admin .acoes-dialogo {
