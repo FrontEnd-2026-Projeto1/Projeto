@@ -527,6 +527,21 @@ function updateNavigation(session) {
         return;
     }
 
+    const firstName = customer.nome.trim().split(/\s+/)[0];
+    const greeting = document.createElement("span");
+    greeting.className = "auth-gerado saudacao-menu";
+    greeting.setAttribute("aria-label", `Olá, ${firstName}`);
+
+    const avatar = document.createElement("span");
+    avatar.className = "avatar-saudacao";
+    avatar.setAttribute("aria-hidden", "true");
+    avatar.textContent = firstName.slice(0, 1).toLocaleUpperCase("pt-BR");
+
+    const greetingText = document.createElement("span");
+    greetingText.textContent = `Olá, ${firstName}`;
+    greeting.append(avatar, greetingText);
+    accountGroup.append(greeting);
+
     if (session.perfil === "cliente") {
         addLink("Meu perfil", "perfil.html");
     } else {
